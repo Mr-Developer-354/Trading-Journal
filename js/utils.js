@@ -517,7 +517,19 @@ function sanitizeLedgerRecord(r) {
 // ---- Broker filter (one shared definition: Calendar, Trade Log and Ledger all use it) ----
 // Values: 'all' | 'real' | 'paper' | 'broker:<name>'
 function brokerNamesIn(list) {
-  return Array.from(new Set(list.map(r => String(r?.broker || '').trim()).filter(Boolean)))
+  // one entry per broker, ignoring letter case ("Fyers" and "FYERS" are the same broker);
+  // the spelling used most often is the one shown
+  const groups = new Map();
+  list.forEach(r => {
+    const name = String(r?.broker || '').trim();
+    if (!name) return;
+    const key = name.toLowerCase();
+    if (!groups.has(key)) groups.set(key, new Map());
+    const spellings = groups.get(key);
+    spellings.set(name, (spellings.get(name) || 0) + 1);
+  });
+  return Array.from(groups.values())
+    .map(spellings => [...spellings.entries()].sort((a, b) => b[1] - a[1])[0][0])
     .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
 }
 // Fill a <select> with the shared broker options and keep the current choice if it still exists.
