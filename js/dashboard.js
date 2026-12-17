@@ -616,20 +616,12 @@ function dbRenderReview(S) {
   const byTag = [...dbGroup(S.rows, x => (x.t.disciplined || '').trim() || 'Untagged').entries()]
     .map(([name, rows]) => ({ name, s: dbStats(rows.map(x => x.t)) }))
     .sort((a, b) => b.s.n - a.s.n);
-  const table = byTag.slice(0, 12);
-  // one bar per tag, scaled to the largest absolute net P/L shown
-  const maxAbs = Math.max(1, ...table.map(g => Math.abs(g.s.net)));
-  document.getElementById('reviewTable').innerHTML = table.length
-    ? dbTable([{ label: 'Review tag' }, { label: 'Trades', num: 1 }, { label: 'Share', num: 1 }, { label: 'Win rate', num: 1 }, { label: 'Net P/L', num: 1 }, { label: 'Avg per trade', num: 1 }],
-        table.map(g => [
-          { html: dbEsc(g.name) },
-          { html: dbNum(g.s.n), cls: 'num' },
-          { html: S.n ? dbPct(g.s.n / S.n * 100) : '—', cls: 'num' },
-          { html: dbPct(g.s.winRate), cls: 'num' },
-          { html: `<span class="rv-net"><span class="rv-bar-track"><span class="rv-bar ${ g.s.net >= 0 ? 'pos' : 'neg' }" style="width:${ (Math.abs(g.s.net) / maxAbs * 100).toFixed(1) }%"></span></span><span class="${ dbCls(g.s.net) }">${ fmtMoney(g.s.net) }</span></span>`, cls: 'num' },
-          { html: fmtMoney(g.s.expectancy), cls: 'num ' + dbCls(g.s.expectancy) }
-        ]))
-    : `<div class="db-faint db-empty">No data in this period.</div>`;
+  const top = byTag.slice(0, 12);
+  VIZ.bars({
+    host: document.getElementById('reviewChart'), height: Math.max(180, top.length * 26 + 20), horizontal: true, fmt: dbCompact,
+    labels: top.map(g => `${ g.name } (${ g.s.n })`), values: top.map(g => g.s.net), name: 'Net P/L',
+    colors: top.map(g => g.s.net >= 0 ? '#2fb170' : '#e5534b')
+  });
 }
 
 /* ---------------- main render ---------------- */
