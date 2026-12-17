@@ -200,6 +200,12 @@
 #view-dashboard .db-seg button:hover { color: var(--ink); }
 #view-dashboard .db-seg button.active { background: var(--bg-card); color: var(--ink); font-weight: 600; box-shadow: 0 0 0 1px var(--border); }
 #view-dashboard .db-seg button:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+#view-dashboard .db-select {
+  margin-left: auto; padding: 4px 26px 4px 9px; border-radius: 8px; cursor: pointer;
+  background: var(--bg-raised); color: var(--ink); border: 1px solid var(--border);
+  font: 500 12px var(--sans); appearance: auto;
+}
+#view-dashboard .db-select:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
 
 
 /* pie or donut with its name and share list beside it */

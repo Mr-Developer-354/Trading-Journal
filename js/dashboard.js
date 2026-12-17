@@ -442,27 +442,56 @@ function dbRenderProfile(S) {
   VIZ.gauge({ host: document.getElementById('greenGauge'), value: greenPct, max: 100, label: 'green days', color: '#2fb170', fmt: v => v.toFixed(0) + '%', height: 130 });
 }
 
-function dbRenderTime(S) {
-  // weekday: net per weekday (trading days), Mon–Fri plus any weekend trading
-  const wd = DB_WEEKDAYS.map(() => ({ net: 0, days: 0, trades: 0 }));
-  S.days.forEach(d => { const i = dbWeekdayIndex(d); wd[i].net += S.dayMap[d]; wd[i].days++; });
-  S.rows.forEach(x => { wd[dbWeekdayIndex(x.t.date)].trades++; });
-  const wdShown = wd.map((v, i) => ({ label: DB_WEEKDAYS[i], ...v })).filter((v, i) => i < 5 || v.trades > 0);
-  document.getElementById('weekdaySub').textContent = S.n ? 'average day by weekday' : '';
+// time analysis card: one dropdown picks weekday, month of year or year
+let dbTimeState = null;
+function dbRenderTimeChart() {
+  if (!dbTimeState) return;
+  const { S } = dbTimeState;
+  const mode = document.getElementById('timeBy').value;
+  let labels, values, sub, title;
+  if (mode === 'month') {
+    // net per calendar month, summed over all years in the period
+    labels = DB_MONTHS;
+    values = DB_MONTHS.map(() => 0);
+    S.days.forEach(d => { values[Number(d.slice(5, 7)) - 1] += S.dayMap[d]; });
+    sub = S.n ? 'summed across years' : '';
+    title = 'month of year';
+  } else if (mode === 'year') {
+    // net per calendar year
+    const byYear = {};
+    S.days.forEach(d => { const y = d.slice(0, 4); byYear[y] = (byYear[y] || 0) + S.dayMap[d]; });
+    labels = Object.keys(byYear).sort();
+    values = labels.map(y => byYear[y]);
+    sub = S.n ? 'net by year' : '';
+    title = 'year';
+  } else {
+    // weekday: net per weekday (trading days), Mon–Fri plus any weekend trading
+    const wd = DB_WEEKDAYS.map(() => ({ net: 0, days: 0, trades: 0 }));
+    S.days.forEach(d => { const i = dbWeekdayIndex(d); wd[i].net += S.dayMap[d]; wd[i].days++; });
+    S.rows.forEach(x => { wd[dbWeekdayIndex(x.t.date)].trades++; });
+    const wdShown = wd.map((v, i) => ({ label: DB_WEEKDAYS[i], ...v })).filter((v, i) => i < 5 || v.trades > 0);
+    labels = wdShown.map(v => v.label);
+    values = wdShown.map(v => v.net);
+    sub = S.n ? 'average day by weekday' : '';
+    title = 'weekday';
+  }
+  document.getElementById('timeByTitle').textContent = title;
+  document.getElementById('timeSub').textContent = sub;
   VIZ.bars({
-    host: document.getElementById('weekdayChart'), height: 220, fmt: dbCompact,
-    labels: wdShown.map(v => v.label), values: wdShown.map(v => v.net), name: 'Net P/L',
-    colors: wdShown.map(v => v.net >= 0 ? '#2fb170' : '#e5534b'), maxBar: 40
+    host: document.getElementById('timeChart'), height: 220, fmt: dbCompact,
+    labels, values, name: 'Net P/L',
+    colors: values.map(v => v >= 0 ? '#2fb170' : '#e5534b'), maxBar: mode === 'weekday' ? 40 : 24
   });
+}
 
-  // month of year: net per calendar month, summed over all years in the period
-  const my = DB_MONTHS.map(() => 0);
-  S.days.forEach(d => { my[Number(d.slice(5, 7)) - 1] += S.dayMap[d]; });
-  document.getElementById('monthOfYearSub').textContent = S.n ? 'summed across years' : '';
-  VIZ.bars({
-    host: document.getElementById('monthOfYearChart'), height: 220, fmt: dbCompact,
-    labels: DB_MONTHS, values: my, name: 'Net P/L', colors: my.map(v => v >= 0 ? '#2fb170' : '#e5534b'), maxBar: 24
-  });
+function dbRenderTime(S) {
+  dbTimeState = { S };
+  const sel = document.getElementById('timeBy');
+  if (sel && !sel.dataset.bound) {
+    sel.dataset.bound = '1';
+    sel.addEventListener('change', dbRenderTimeChart);
+  }
+  dbRenderTimeChart();
 
   // rolling 30-day average of daily net
   const roll = dbRolling30(S.days, S.dayMap);

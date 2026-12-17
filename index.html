@@ -302,12 +302,16 @@
       <div class="dash-widget" data-widget="time">
         <div class="db-grid-3">
           <div class="db-card">
-            <div class="db-card-head"><h3>By weekday</h3><span class="db-sub" id="weekdaySub"></span></div>
-            <div class="db-chart" id="weekdayChart"></div>
-          </div>
-          <div class="db-card">
-            <div class="db-card-head"><h3>By month of year</h3><span class="db-sub" id="monthOfYearSub"></span></div>
-            <div class="db-chart" id="monthOfYearChart"></div>
+            <div class="db-card-head">
+              <h3>By <span id="timeByTitle">weekday</span></h3>
+              <select class="db-select" id="timeBy" aria-label="Group net P/L by">
+                <option value="weekday" selected>Weekday</option>
+                <option value="month">Month</option>
+                <option value="year">Year</option>
+              </select>
+            </div>
+            <span class="db-sub" id="timeSub"></span>
+            <div class="db-chart" id="timeChart"></div>
           </div>
           <div class="db-card">
             <div class="db-card-head"><h3>Rolling 30-day average</h3><span class="db-sub" id="rollingSub"></span></div>
@@ -896,7 +900,7 @@
 <script defer src="js/stats.js"></script>
 <script defer src="js/charts.js"></script>
 <script defer src="js/viz.js?v=17"></script>
-<script defer src="js/dashboard.js?v=22"></script>
+<script defer src="js/dashboard.js?v=23"></script>
 <script defer src="js/trades.js?v=2"></script>
 <script defer src="js/calendar.js"></script>
 <script defer src="js/brokers.js"></script>
