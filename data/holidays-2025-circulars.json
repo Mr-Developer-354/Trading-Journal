@@ -1,0 +1,24 @@
+{
+  "source": "NSE circular NSE/CMTR/65587 (trading holidays 2025) and its Saturday/Sunday list",
+  "note": "Fixed list for 2025 from NSE circulars. Settlement-only holidays from NSE Clearing circular NCL/CMPT/65916 are not listed, because the market trades on those days.",
+  "holidays": [
+    { "date": "2025-01-26", "day": "Sunday", "name": "Republic Day", "segments": [] },
+    { "date": "2025-02-26", "day": "Wednesday", "name": "Mahashivratri", "segments": [] },
+    { "date": "2025-03-14", "day": "Friday", "name": "Holi", "segments": [] },
+    { "date": "2025-03-31", "day": "Monday", "name": "Id-Ul-Fitr (Ramadan Eid)", "segments": [] },
+    { "date": "2025-04-06", "day": "Sunday", "name": "Shri Ram Navami", "segments": [] },
+    { "date": "2025-04-10", "day": "Thursday", "name": "Shri Mahavir Jayanti", "segments": [] },
+    { "date": "2025-04-14", "day": "Monday", "name": "Dr. Baba Saheb Ambedkar Jayanti", "segments": [] },
+    { "date": "2025-04-18", "day": "Friday", "name": "Good Friday", "segments": [] },
+    { "date": "2025-05-01", "day": "Thursday", "name": "Maharashtra Day", "segments": [] },
+    { "date": "2025-06-07", "day": "Saturday", "name": "Bakri Id", "segments": [] },
+    { "date": "2025-07-06", "day": "Sunday", "name": "Muharram", "segments": [] },
+    { "date": "2025-08-15", "day": "Friday", "name": "Independence Day", "segments": [] },
+    { "date": "2025-08-27", "day": "Wednesday", "name": "Ganesh Chaturthi", "segments": [] },
+    { "date": "2025-10-02", "day": "Thursday", "name": "Mahatma Gandhi Jayanti/Dussehra", "segments": [] },
+    { "date": "2025-10-21", "day": "Tuesday", "name": "Diwali Laxmi Pujan (Muhurat trading)", "segments": [] },
+    { "date": "2025-10-22", "day": "Wednesday", "name": "Diwali-Balipratipada", "segments": [] },
+    { "date": "2025-11-05", "day": "Wednesday", "name": "Prakash Gurpurb Sri Guru Nanak Dev", "segments": [] },
+    { "date": "2025-12-25", "day": "Thursday", "name": "Christmas", "segments": [] }
+  ]
+}

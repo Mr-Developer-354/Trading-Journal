@@ -12,6 +12,14 @@ function holDbRef() {
   return cloudDb.collection('journals').doc(cloudUser.uid).collection('holidays');
 }
 
+// the 2025 trading and weekend holidays from the NSE circulars (fixed list, shown on the page)
+async function holLoadExtra() {
+  const res = await fetch('data/holidays-2025-circulars.json?t=' + Date.now(), { cache: 'no-store' });
+  if (!res.ok) throw new Error('2025 holiday list not found');
+  const file = await res.json();
+  return (file.holidays || []).map(h => ({ ...h, source: 'circular' }));
+}
+
 async function holLoadFile() {
   const res = await fetch(HOL_FILE + '?t=' + Date.now(), { cache: 'no-store' });
   if (!res.ok) throw new Error('holiday file not found');
@@ -69,7 +77,10 @@ async function renderHolidays() {
   }
   try {
     const snap = await ref.get();
-    const list = snap.docs.map(d => d.data()).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+    const dbRows = snap.docs.map(d => d.data());
+    const have = new Set(dbRows.map(h => h.date));
+    const extra = (await holLoadExtra().catch(() => [])).filter(h => !have.has(h.date));
+    const list = [...dbRows, ...extra].sort((a, b) => String(a.date).localeCompare(String(b.date)));
     rows.innerHTML = holRowsHtml(list);
     holShowToday(list);
     empty.hidden = list.length > 0;
@@ -174,6 +185,10 @@ async function loadHolidayCache() {
     const file = await holLoadFile();
     HOL_CACHE.bundled = new Map((file.holidays || []).map(h => [h.date, h.name || 'Holiday']));
   } catch (e) { /* no file yet: the database alone is used */ }
+  try {
+    const extra = await holLoadExtra();
+    extra.forEach(h => { if (!HOL_CACHE.bundled.has(h.date)) HOL_CACHE.bundled.set(h.date, h.name || 'Holiday'); });
+  } catch (e) { /* the 2025 list is optional */ }
   const ref = holDbRef();
   if (ref) {
     try {
