@@ -10,7 +10,11 @@ function openAddTrade(existing, inlineOpts) {
   const isEdit = !!existing && existing.id !== undefined && existing.id !== null;
   const v = existing || {};
   // every broker the app knows (rate-card brokers) plus any broker name already stored in the Trade Log
-  const brokers = Array.from(new Set([...Object.values(CHARGES_BROKERS).map(b => b.label), ...trades.map(t => t.broker).filter(Boolean)])).sort();
+  // names that differ only in letter case count as one broker; the rate-card label is used when there is one
+  const brokerByKey = new Map();
+  Object.values(CHARGES_BROKERS).forEach(b => brokerByKey.set(String(b.label).trim().toLowerCase(), b.label));
+  trades.forEach(t => { const nm = String(t.broker || '').trim(); if (nm && !brokerByKey.has(nm.toLowerCase())) brokerByKey.set(nm.toLowerCase(), nm); });
+  const brokers = [...brokerByKey.values()].sort();
   const brokerField = ['broker', 'Broker', 'select', '', true, ['', ...brokers]];
   // older records may still hold the previous names: normaliseSegment maps them to Capital / Equity
   const inferred = normaliseSegment(v.segment) || ((['CE','PE','FUT'].includes(normaliseTradeType(v.optType)) || v.strike || v.expiry) ? 'Equity' : 'Capital');
