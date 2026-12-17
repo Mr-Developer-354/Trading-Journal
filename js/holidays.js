@@ -12,10 +12,10 @@ function holDbRef() {
   return cloudDb.collection('journals').doc(cloudUser.uid).collection('holidays');
 }
 
-// the 2025 trading and weekend holidays from the NSE circulars (fixed list, shown on the page)
+// the 2024 and 2025 holidays from the NSE circulars (fixed list, shown on the page)
 async function holLoadExtra() {
-  const res = await fetch('data/holidays-2025-circulars.json?t=' + Date.now(), { cache: 'no-store' });
-  if (!res.ok) throw new Error('2025 holiday list not found');
+  const res = await fetch('data/holidays-circulars.json?t=' + Date.now(), { cache: 'no-store' });
+  if (!res.ok) throw new Error('holiday list not found');
   const file = await res.json();
   return (file.holidays || []).map(h => ({ ...h, source: 'circular' }));
 }

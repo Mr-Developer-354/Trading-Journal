@@ -1,7 +1,183 @@
 {
-  "source": "NSE circulars for 2025: trading holidays (CM 170/2024, FO 161/2024, CD 39/2024, COM 61/2024, NMF 302/2024, SLBS 150/2024) and settlement holidays (NCL 289/2024, 161/2024, 070/2024, 249/2024, 163/2024, MFSS 0290/2024, DS 0029/2024)",
-  "note": "Segment codes: CM Capital Market, FO F&O, CD Currency derivatives, COM Commodity, NMF NSE Invest (mutual fund), SLBS securities lending. COM lists only full closures (both sessions closed); partial-session closures are not included. Settlement holidays do not close trading.",
+  "source": "NSE circulars: trading holidays 2025 (CM 170/2024, FO 161/2024, CD 39/2024, COM 61/2024, NMF 302/2024, SLBS 150/2024), settlement holidays 2025 (NCL 289/2024, 161/2024, 070/2024, 249/2024, 163/2024, MFSS 0290/2024, DS 0029/2024), and CM trading holidays 2024 (CM 154/2023, NSE/CMTR/59722). Special closures for 2024 (Ram Mandir Inauguration Day, General Elections, Assembly Elections in Maharashtra) are from a holiday list supplied by the user.",
+  "note": "Segment codes: CM Capital Market, FO F&O, CD Currency derivatives, COM Commodity, NMF NSE Invest (mutual fund), SLBS securities lending. COM lists only full closures (both sessions closed); partial-session closures are not included. Settlement holidays do not close trading. 2024 entries are Capital Market trading holidays only.",
   "holidays": [
+    {
+      "date": "2024-01-22",
+      "day": "Monday",
+      "name": "Ram Mandir Inauguration Day",
+      "segments": [
+        "CM"
+      ]
+    },
+    {
+      "date": "2024-01-26",
+      "day": "Friday",
+      "name": "Republic Day",
+      "segments": [
+        "CM"
+      ]
+    },
+    {
+      "date": "2024-03-08",
+      "day": "Friday",
+      "name": "Mahashivratri",
+      "segments": [
+        "CM"
+      ]
+    },
+    {
+      "date": "2024-03-25",
+      "day": "Monday",
+      "name": "Holi",
+      "segments": [
+        "CM"
+      ]
+    },
+    {
+      "date": "2024-03-29",
+      "day": "Friday",
+      "name": "Good Friday",
+      "segments": [
+        "CM"
+      ]
+    },
+    {
+      "date": "2024-04-11",
+      "day": "Thursday",
+      "name": "Id-Ul-Fitr (Ramadan Eid)",
+      "segments": [
+        "CM"
+      ]
+    },
+    {
+      "date": "2024-04-14",
+      "day": "Sunday",
+      "name": "Dr. Baba Saheb Ambedkar Jayanti",
+      "segments": [
+        "CM"
+      ]
+    },
+    {
+      "date": "2024-04-17",
+      "day": "Wednesday",
+      "name": "Shri Ram Navami",
+      "segments": [
+        "CM"
+      ]
+    },
+    {
+      "date": "2024-04-21",
+      "day": "Sunday",
+      "name": "Shri Mahavir Jayanti",
+      "segments": [
+        "CM"
+      ]
+    },
+    {
+      "date": "2024-05-01",
+      "day": "Wednesday",
+      "name": "Maharashtra Day",
+      "segments": [
+        "CM"
+      ]
+    },
+    {
+      "date": "2024-05-20",
+      "day": "Monday",
+      "name": "General Elections (Lok Sabha)",
+      "segments": [
+        "CM"
+      ]
+    },
+    {
+      "date": "2024-06-17",
+      "day": "Monday",
+      "name": "Bakri Id",
+      "segments": [
+        "CM"
+      ]
+    },
+    {
+      "date": "2024-07-17",
+      "day": "Wednesday",
+      "name": "Moharram",
+      "segments": [
+        "CM"
+      ]
+    },
+    {
+      "date": "2024-08-15",
+      "day": "Thursday",
+      "name": "Independence Day/Parsi New Year",
+      "segments": [
+        "CM"
+      ]
+    },
+    {
+      "date": "2024-09-07",
+      "day": "Saturday",
+      "name": "Ganesh Chaturthi",
+      "segments": [
+        "CM"
+      ]
+    },
+    {
+      "date": "2024-10-02",
+      "day": "Wednesday",
+      "name": "Mahatma Gandhi Jayanti",
+      "segments": [
+        "CM"
+      ]
+    },
+    {
+      "date": "2024-10-12",
+      "day": "Saturday",
+      "name": "Dussehra",
+      "segments": [
+        "CM"
+      ]
+    },
+    {
+      "date": "2024-11-01",
+      "day": "Friday",
+      "name": "Diwali Laxmi Pujan",
+      "segments": [
+        "CM"
+      ]
+    },
+    {
+      "date": "2024-11-02",
+      "day": "Saturday",
+      "name": "Diwali-Balipratipada",
+      "segments": [
+        "CM"
+      ]
+    },
+    {
+      "date": "2024-11-15",
+      "day": "Friday",
+      "name": "Gurunanak Jayanti",
+      "segments": [
+        "CM"
+      ]
+    },
+    {
+      "date": "2024-11-20",
+      "day": "Wednesday",
+      "name": "Assembly Elections in Maharashtra",
+      "segments": [
+        "CM"
+      ]
+    },
+    {
+      "date": "2024-12-25",
+      "day": "Wednesday",
+      "name": "Christmas",
+      "segments": [
+        "CM"
+      ]
+    },
     {
       "date": "2025-01-26",
       "day": "Sunday",
