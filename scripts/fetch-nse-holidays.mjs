@@ -3,6 +3,7 @@
 // Run by .github/workflows/nse-holidays.yml (weekly, or by hand). The journal's Holidays page
 // reads that file and stores it in the signed-in user's Firestore database.
 // NSE blocks requests from web pages, so this runs on the server side (GitHub Actions).
+// Only adds holidays that are missing from the file; existing records are never deleted or replaced.
 // Node 20+ (uses the built-in fetch). Exits with an error, and leaves the saved file unchanged, if NSE refuses.
 // ======================================================================
 import { readFile, writeFile } from 'node:fs/promises';
@@ -52,16 +53,21 @@ async function main() {
   if (!byDate.size) throw new Error('NSE returned no holiday rows; the file was not changed');
   const holidays = [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
 
-  // only rewrite the file when the holidays changed, so the weekly run does not commit noise
-  let previous = null;
-  try { previous = JSON.parse(await readFile(OUT, 'utf8')); } catch (e) { previous = null; }
-  if (previous && JSON.stringify(previous.holidays) === JSON.stringify(holidays)) {
-    console.log(`No change: ${holidays.length} holidays`);
+  // add-only merge: keep every record already in the file as it is, and only add dates it does not have yet.
+  // Nothing is deleted or replaced, so a holiday that NSE later drops from its list stays in the file.
+  let previous = { holidays: [] };
+  try { previous = JSON.parse(await readFile(OUT, 'utf8')); } catch (e) { previous = { holidays: [] }; }
+  const kept = Array.isArray(previous.holidays) ? previous.holidays : [];
+  const have = new Set(kept.map(h => h.date));
+  const added = holidays.filter(h => !have.has(h.date));
+  if (!added.length) {
+    console.log(`No change: ${kept.length} holidays kept, none missing`);
     return;
   }
-  const out = { source: API, sourcePage: REFERER, fetchedAt: new Date().toISOString(), holidays };
+  const merged = [...kept, ...added].sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const out = { source: API, sourcePage: REFERER, fetchedAt: new Date().toISOString(), holidays: merged };
   await writeFile(OUT, JSON.stringify(out, null, 2) + '\n');
-  console.log(`Saved ${holidays.length} holidays`);
+  console.log(`Added ${added.length} missing holidays; ${merged.length} in total`);
 }
 
 main().catch(err => {

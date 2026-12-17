@@ -105,22 +105,19 @@ async function syncHolidays() {
     if (!list.length) { showToast('The holiday file is empty; it has not been fetched from NSE yet'); return; }
     const now = new Date().toISOString();
     const existing = await ref.get();
-    const manual = new Set(existing.docs.filter(d => d.data().source === 'manual').map(d => d.id));
+    // add only: a date already in the database is left exactly as it is, and nothing is deleted
+    const have = new Set(existing.docs.map(d => d.id));
     const ops = [];
     list.forEach(h => {
-      if (manual.has(h.date)) return;   // a date you added yourself is kept as it is
+      if (have.has(h.date)) return;
       ops.push({ set: true, ref: ref.doc(h.date), data: { date: h.date, day: h.day || '', name: h.name || '', segments: h.segments || [], source: 'nse', syncedAt: file.fetchedAt || now } });
-    });
-    const keep = new Set(list.map(h => h.date));
-    existing.docs.forEach(d => {
-      if (d.data().source !== 'manual' && !keep.has(d.id)) ops.push({ set: false, ref: d.ref });
     });
     for (let i = 0; i < ops.length; i += 450) {
       const batch = cloudDb.batch();
       ops.slice(i, i + 450).forEach(op => op.set ? batch.set(op.ref, op.data) : batch.delete(op.ref));
       await batch.commit();
     }
-    showToast(`Synced ${ list.length } holidays`);
+    showToast(ops.length ? `Added ${ ops.length } missing holidays` : 'No missing holidays to add');
     await renderHolidays();
     loadHolidayCache();
   } catch (e) {
