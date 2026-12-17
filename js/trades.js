@@ -13,7 +13,8 @@ function getFiltered() {
   const from = document.getElementById('fFrom').value;
   const to = document.getElementById('fTo').value;
   return trades.filter(t => {
-    if (q && !(t.symbol || '').toUpperCase().includes(q))
+    // the search box matches the symbol or the broker name (as the Ledger search does)
+    if (q && !(t.symbol || '').toUpperCase().includes(q) && !String(t.broker || '').toUpperCase().includes(q))
       return false;
     if (!matchesBrokerFilter(t, broker))
       return false;
