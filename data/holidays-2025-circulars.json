@@ -1,13 +1,28 @@
 {
-  "source": "NSE circular NSE/CMTR/65587 (trading holidays 2025) and its Saturday/Sunday list",
-  "note": "Fixed list for 2025 from NSE circular 170/2024 (trading and weekend holidays, Capital Market segment). Settlement-only holidays from NSE Clearing circular 289/2024 are not listed, because the market trades on those days.",
+  "source": "NSE circulars for 2025: trading holidays (CM 170/2024, FO 161/2024, CD 39/2024, COM 61/2024, NMF 302/2024, SLBS 150/2024) and settlement holidays (NCL 289/2024, 161/2024, 070/2024, 249/2024, 163/2024, MFSS 0290/2024, DS 0029/2024)",
+  "note": "Segment codes: CM Capital Market, FO F&O, CD Currency derivatives, COM Commodity, NMF NSE Invest (mutual fund), SLBS securities lending. COM lists only full closures (both sessions closed); partial-session closures are not included. Settlement holidays do not close trading.",
   "holidays": [
     {
       "date": "2025-01-26",
       "day": "Sunday",
       "name": "Republic Day",
       "segments": [
-        "CM"
+        "CM",
+        "FO",
+        "CD",
+        "COM",
+        "NMF",
+        "SLBS",
+        "Settlement: CM, FO, CD, COM, SLBS, MFSS, DS"
+      ]
+    },
+    {
+      "date": "2025-02-19",
+      "day": "Wednesday",
+      "name": "Chhatrapati Shivaji Maharaj Jayanti",
+      "segments": [
+        "CD",
+        "Settlement: CM, FO, CD, COM, SLBS, MFSS, DS"
       ]
     },
     {
@@ -15,7 +30,12 @@
       "day": "Wednesday",
       "name": "Mahashivratri",
       "segments": [
-        "CM"
+        "CM",
+        "FO",
+        "CD",
+        "NMF",
+        "SLBS",
+        "Settlement: CM, FO, CD, COM, SLBS, MFSS, DS"
       ]
     },
     {
@@ -23,7 +43,21 @@
       "day": "Friday",
       "name": "Holi",
       "segments": [
-        "CM"
+        "CM",
+        "FO",
+        "CD",
+        "NMF",
+        "SLBS",
+        "Settlement: CM, FO, CD, COM, SLBS, MFSS, DS"
+      ]
+    },
+    {
+      "date": "2025-03-30",
+      "day": "Sunday",
+      "name": "Gudi Padwa",
+      "segments": [
+        "CD",
+        "Settlement: CM, FO, CD, COM, SLBS, MFSS, DS"
       ]
     },
     {
@@ -31,7 +65,21 @@
       "day": "Monday",
       "name": "Id-Ul-Fitr (Ramadan Eid)",
       "segments": [
-        "CM"
+        "CM",
+        "FO",
+        "CD",
+        "NMF",
+        "SLBS",
+        "Settlement: CM, FO, CD, COM, SLBS, MFSS, DS"
+      ]
+    },
+    {
+      "date": "2025-04-01",
+      "day": "Tuesday",
+      "name": "Annual Bank Closing",
+      "segments": [
+        "CD",
+        "Settlement: CM, FO, CD, COM, SLBS, MFSS, DS"
       ]
     },
     {
@@ -39,7 +87,13 @@
       "day": "Sunday",
       "name": "Shri Ram Navami",
       "segments": [
-        "CM"
+        "CM",
+        "FO",
+        "CD",
+        "COM",
+        "NMF",
+        "SLBS",
+        "Settlement: CM, FO, CD, COM, SLBS, MFSS, DS"
       ]
     },
     {
@@ -47,7 +101,12 @@
       "day": "Thursday",
       "name": "Shri Mahavir Jayanti",
       "segments": [
-        "CM"
+        "CM",
+        "FO",
+        "CD",
+        "NMF",
+        "SLBS",
+        "Settlement: CM, FO, CD, COM, SLBS, MFSS, DS"
       ]
     },
     {
@@ -55,7 +114,12 @@
       "day": "Monday",
       "name": "Dr. Baba Saheb Ambedkar Jayanti",
       "segments": [
-        "CM"
+        "CM",
+        "FO",
+        "CD",
+        "NMF",
+        "SLBS",
+        "Settlement: CM, FO, CD, COM, SLBS, MFSS, DS"
       ]
     },
     {
@@ -63,7 +127,13 @@
       "day": "Friday",
       "name": "Good Friday",
       "segments": [
-        "CM"
+        "CM",
+        "FO",
+        "CD",
+        "COM",
+        "NMF",
+        "SLBS",
+        "Settlement: CM, FO, CD, COM, SLBS, MFSS, DS"
       ]
     },
     {
@@ -71,7 +141,21 @@
       "day": "Thursday",
       "name": "Maharashtra Day",
       "segments": [
-        "CM"
+        "CM",
+        "FO",
+        "CD",
+        "NMF",
+        "SLBS",
+        "Settlement: CM, FO, CD, COM, SLBS, MFSS, DS"
+      ]
+    },
+    {
+      "date": "2025-05-12",
+      "day": "Monday",
+      "name": "Buddha Pournima",
+      "segments": [
+        "CD",
+        "Settlement: CM, FO, CD, COM, SLBS, MFSS, DS"
       ]
     },
     {
@@ -79,7 +163,13 @@
       "day": "Saturday",
       "name": "Bakri Id",
       "segments": [
-        "CM"
+        "CM",
+        "FO",
+        "CD",
+        "COM",
+        "NMF",
+        "SLBS",
+        "Settlement: CM, FO, CD, COM, SLBS, MFSS, DS"
       ]
     },
     {
@@ -87,7 +177,13 @@
       "day": "Sunday",
       "name": "Muharram",
       "segments": [
-        "CM"
+        "CM",
+        "FO",
+        "CD",
+        "COM",
+        "NMF",
+        "SLBS",
+        "Settlement: CM, FO, CD, COM, SLBS, MFSS, DS"
       ]
     },
     {
@@ -95,7 +191,13 @@
       "day": "Friday",
       "name": "Independence Day",
       "segments": [
-        "CM"
+        "CM",
+        "FO",
+        "CD",
+        "COM",
+        "NMF",
+        "SLBS",
+        "Settlement: CM, FO, CD, COM, SLBS, MFSS, DS"
       ]
     },
     {
@@ -103,7 +205,21 @@
       "day": "Wednesday",
       "name": "Ganesh Chaturthi",
       "segments": [
-        "CM"
+        "CM",
+        "FO",
+        "CD",
+        "NMF",
+        "SLBS",
+        "Settlement: CM, FO, CD, COM, SLBS, MFSS, DS"
+      ]
+    },
+    {
+      "date": "2025-09-05",
+      "day": "Friday",
+      "name": "Id-E-Milad",
+      "segments": [
+        "CD",
+        "Settlement: CM, FO, CD, COM, SLBS, MFSS, DS"
       ]
     },
     {
@@ -111,15 +227,27 @@
       "day": "Thursday",
       "name": "Mahatma Gandhi Jayanti/Dussehra",
       "segments": [
-        "CM"
+        "CM",
+        "FO",
+        "CD",
+        "COM",
+        "NMF",
+        "SLBS",
+        "Settlement: CM, FO, CD, COM, SLBS, MFSS, DS"
       ]
     },
     {
       "date": "2025-10-21",
       "day": "Tuesday",
-      "name": "Diwali Laxmi Pujan (Muhurat trading)",
+      "name": "Diwali Laxmi Pujan",
       "segments": [
-        "CM"
+        "CM",
+        "FO",
+        "CD",
+        "COM",
+        "NMF",
+        "SLBS",
+        "Settlement: CM, FO, CD, COM, SLBS, MFSS, DS"
       ]
     },
     {
@@ -127,7 +255,12 @@
       "day": "Wednesday",
       "name": "Diwali-Balipratipada",
       "segments": [
-        "CM"
+        "CM",
+        "FO",
+        "CD",
+        "NMF",
+        "SLBS",
+        "Settlement: CM, FO, CD, COM, SLBS, MFSS, DS"
       ]
     },
     {
@@ -135,7 +268,12 @@
       "day": "Wednesday",
       "name": "Prakash Gurpurb Sri Guru Nanak Dev",
       "segments": [
-        "CM"
+        "CM",
+        "FO",
+        "CD",
+        "NMF",
+        "SLBS",
+        "Settlement: CM, FO, CD, COM, SLBS, MFSS, DS"
       ]
     },
     {
@@ -143,7 +281,13 @@
       "day": "Thursday",
       "name": "Christmas",
       "segments": [
-        "CM"
+        "CM",
+        "FO",
+        "CD",
+        "COM",
+        "NMF",
+        "SLBS",
+        "Settlement: CM, FO, CD, COM, SLBS, MFSS, DS"
       ]
     }
   ]
