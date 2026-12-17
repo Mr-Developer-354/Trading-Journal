@@ -212,10 +212,3 @@
 #view-dashboard .viz-donut-row { display: flex; align-items: center; gap: 14px; }
 #view-dashboard .viz-donut-row > :first-child { flex: 1 1 0; min-width: 0; }
 #view-dashboard .viz-donut-row > .viz-legend { flex: 0 0 auto; min-width: 130px; }
-
-/* review tags: net P/L shown as a bar beside the value in the table */
-#view-dashboard .rv-net { display: inline-flex; align-items: center; gap: 8px; justify-content: flex-end; }
-#view-dashboard .rv-bar-track { display: inline-block; width: 110px; height: 8px; border-radius: 4px; background: var(--bg-raised); overflow: hidden; }
-#view-dashboard .rv-bar { display: block; height: 100%; border-radius: 4px; }
-#view-dashboard .rv-bar.pos { background: #2fb170; }
-#view-dashboard .rv-bar.neg { background: #e5534b; }
