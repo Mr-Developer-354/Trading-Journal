@@ -279,7 +279,11 @@
 
       <!-- Profile: broker radar, weekday × month heatmap, gauges -->
       <div class="dash-widget" data-widget="profile">
-        <div class="db-grid-2">
+        <div class="db-grid-3">
+          <div class="db-card">
+            <div class="db-card-head"><h3>Broker profile</h3><span class="db-sub">top 4 by trades</span></div>
+            <div class="db-chart db-chart-radar" id="brokerRadar"></div>
+          </div>
           <div class="db-card">
             <div class="db-card-head"><h3>Weekday × month</h3><span class="db-sub">net P/L, all years</span></div>
             <div class="db-chart db-chart-heat" id="weekMonthHeat"></div>
@@ -342,11 +346,7 @@
 
       <!-- Breakdown by broker, symbol and option type -->
       <div class="dash-widget" data-widget="breakdown">
-        <div class="db-grid-3">
-          <div class="db-card">
-            <div class="db-card-head"><h3>Broker profile</h3><span class="db-sub">top 4 by trades</span></div>
-            <div class="db-chart db-chart-radar" id="brokerRadar"></div>
-          </div>
+        <div class="db-grid-2">
           <div class="db-card">
             <div class="db-card-head"><h3>Net P/L build-up by broker</h3><span class="db-sub">each broker's contribution</span></div>
             <div class="db-chart" id="brokerWaterfall"></div>
